@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 230" preserveAspectRatio="none">
+  <defs>
+    <filter id="paint" x="-5%" y="-25%" width="110%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".024 .103" numOctaves="3" seed="18"/>
+      <feDisplacementMap in="SourceGraphic" scale="23" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="mist" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff" stop-opacity=".4"/><stop offset=".66" stop-color="#fff" stop-opacity=".92"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#paint)">
+    <path fill="url(#mist)" d="M-40 116c99-50 201-98 330-100 132-2 233 16 373 51 149 37 248 54 377 61 171 10 324-50 434-29v153H-40Z"/>
+    <path fill="#fff" d="M-39 145C74 90 172 34 301 36c128 2 213 25 354 65 143 41 244 51 348 59 173 14 330-46 474-34v138H-39Z"/>
+    <g fill="none" stroke="#fff" stroke-linecap="round">
+      <path opacity=".58" stroke-width="7" d="M-17 108C127 43 219 5 335 13c93 7 183 32 265 51 74 17 123 31 189 42"/>
+      <path opacity=".34" stroke-width="4" d="M112 51c82-43 189-49 270-33m585 110c169 12 280-26 377-36"/>
+      <path opacity=".45" stroke-width="3" d="M-14 123C97 61 232 20 323 26c66 4 116 11 170 24m728 68c68-10 137-18 205-17"/>
+    </g>
+  </g>
+  <path fill="#fff" d="M0 206h1440v24H0z"/>
+</svg>

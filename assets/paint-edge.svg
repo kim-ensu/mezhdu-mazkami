@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 240" preserveAspectRatio="none">
+  <defs>
+    <filter id="dry" x="-3%" y="-22%" width="106%" height="144%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".038 .135" numOctaves="3" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="veil" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff" stop-opacity=".36"/><stop offset=".74" stop-color="#fff" stop-opacity=".88"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#dry)">
+    <path fill="url(#veil)" d="M-34 153c74 6 129-6 202-2 86 5 140 18 229 22 161 7 280-15 408-54 177-55 244-25 388-59 110-26 168-49 280-44v249H-34Z"/>
+    <path fill="#fff" d="M-26 179c153-7 231 17 349 19 194 3 322-13 507-57 157-37 279-35 382-64 97-27 182-53 258-51v247H-26Z"/>
+    <g fill="none" stroke="#fff" stroke-linecap="round">
+      <path opacity=".61" stroke-width="6" d="M670 153c130-35 230-58 339-62 196-8 324-78 438-79"/>
+      <path opacity=".47" stroke-width="3" d="M-22 158c137-6 231 11 338 21m403-38c97-39 210-40 303-55 98-16 171-10 239-37"/>
+      <path opacity=".37" stroke-width="2" d="M37 145c80 4 175 13 230 26m678-81c117-10 211-29 268-53m79-10c54-21 98-25 145-24"/>
+    </g>
+  </g>
+  <path fill="#fff" d="M0 220h1440v20H0z"/>
+</svg>
