@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12152a">
+  <meta name="description" content="Между мазками. Онлайн-школа рисования для взрослых. Выберите своё направление в альбоме курсов и начните с пробного урока.">
+  <title>Между мазками — школа рисования</title>
+  <link rel="icon" href="assets/mark.svg?v=2" type="image/svg+xml">
+  <link rel="preload" href="assets/hero.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="album.css?v=3">
+  <link rel="stylesheet" href="story.css?v=3">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="story.js?v=3" defer></script>
+  <script src="main.js?v=3" defer></script>
+  <script src="album.js?v=3" defer></script>
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="topbar" id="top">
+    <div class="top-inner wrap">
+      <a class="wordmark" href="#top" aria-label="Между мазками. В начало страницы">
+        <img src="assets/mark.svg?v=2" width="41" height="41" alt="">
+        <span>между <em>мазками</em></span>
+      </a>
+      <nav class="site-nav" id="navigation" aria-label="Основная навигация">
+        <a class="paint-link" href="#about">О школе</a>
+        <a class="paint-link" href="#courses">Курсы</a>
+        <a class="paint-link" href="#canvas">Холст</a>
+        <a class="paint-link mobile-lesson" href="#lesson">Пробный урок</a>
+      </nav>
+      <a class="button button-outline top-lesson" href="#lesson" data-lesson><span>Пробный урок</span></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true"><img src="assets/hero.webp" alt="" width="1536" height="1024" fetchpriority="high"></div>
+      <div class="hero-glaze" aria-hidden="true"></div>
+      <div class="hero-inner wrap">
+        <div class="hero-content">
+          <p class="eyebrow hero-label"><span></span> Онлайн-школа рисования</p>
+          <h1 id="hero-title" data-paint-title><span class="hero-line">Всё начинается</span> <em class="hero-line">с мазка.</em></h1>
+          <p class="hero-intro">Учитесь рисовать с нуля, пробуйте разные материалы и находите свой почерк.</p>
+          <a class="button button-primary hero-button" href="#courses"><span>Выбрать курс</span></a>
+        </div>
+        <div class="hero-foot">
+          <a class="scroll-link" href="#about"><span class="scroll-mouse" aria-hidden="true"></span><span>Листайте, чтобы рисовать</span></a>
+          <span class="hero-credit"><span></span> Масло на холсте</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="about wrap" id="about" aria-labelledby="about-title">
+      <div class="about-title">
+        <p class="eyebrow ruled">О школе</p>
+        <h2 class="display" id="about-title" data-paint-title>Искусство <em>видеть.</em></h2>
+      </div>
+      <div class="about-copy" data-reveal>
+        <p>Рисование начинается с того, что вы замечаете. Как изгибается линия, где цвет становится теплее, как тень меняет форму предмета.</p>
+        <p>В школе «Между мазками» мы разбираем эти наблюдения на практике. От первого карандашного наброска до картины, в которой узнаётся ваша рука.</p>
+      </div>
+      <div class="about-gesture" aria-hidden="true"><svg viewBox="0 0 220 86" fill="none"><path class="ink-trace" pathLength="1" d="M4 62C47 48 78 27 101 14c17-10 42-16 29-3-15 17-70 48-84 64-12 14 25 4 58-10 43-18 83-35 106-39"/><path class="ink-trace ink-trace-secondary" pathLength="1" d="M108 70c43-22 75-33 109-35"/></svg></div>
+    </section>
+
+    <section class="courses" id="courses" aria-labelledby="courses-title">
+      <div class="album-pin">
+        <div class="album-layout wrap">
+          <header class="album-header">
+            <div>
+              <p class="eyebrow ruled">Альбом курсов</p>
+              <h2 class="display" id="courses-title" data-paint-title>Найдите <em>своё.</em></h2>
+            </div>
+            <p class="album-hint">Листайте альбом прокруткой или выберите страницу ниже.</p>
+          </header>
+          <div class="album-book">
+            <article class="album-spread" aria-label="Академический рисунок">
+              <figure class="album-photo"><img src="assets/drawing.webp" width="800" height="1000" decoding="async" alt="Угольный рисунок кисти руки на тёплой бумаге"></figure>
+              <div class="album-details">
+                <p class="album-medium">Карандаш и уголь <span>·</span> С нуля</p>
+                <h3>Академический рисунок</h3>
+                <p class="album-description">От первых линий до натюрморта. Изучите пропорции, перспективу и светотень.</p>
+                <button class="button button-outline" type="button" data-course="drawing" aria-label="Открыть курс «Академический рисунок»"><span>Открыть курс</span></button>
+              </div>
+            </article>
+            <article class="album-spread" aria-label="Живопись маслом">
+              <figure class="album-photo"><img src="assets/painting.webp" width="800" height="1000" decoding="async" alt="Натюрморт маслом с апельсинами и кобальтовым кувшином"></figure>
+              <div class="album-details">
+                <p class="album-medium">Масляные краски <span>·</span> С нуля</p>
+                <h3>Живопись маслом</h3>
+                <p class="album-description">Соберите первую палитру и напишите натюрморт с глубоким цветом и густыми мазками.</p>
+                <button class="button button-outline" type="button" data-course="painting" aria-label="Открыть курс «Живопись маслом»"><span>Открыть курс</span></button>
+              </div>
+            </article>
+            <article class="album-spread" aria-label="Цвет и композиция">
+              <figure class="album-photo"><img src="assets/color.webp" width="800" height="1000" decoding="async" alt="Абстрактная композиция из кобальтовой, сиреневой и оранжевой красок"></figure>
+              <div class="album-details">
+                <p class="album-medium">Смешанные техники <span>·</span> Любой уровень</p>
+                <h3>Цвет и композиция</h3>
+                <p class="album-description">Соберите серию абстракций, меняя ритм, масштаб цветовых пятен и фактуру.</p>
+                <button class="button button-outline" type="button" data-course="color" aria-label="Открыть курс «Цвет и композиция»"><span>Открыть курс</span></button>
+              </div>
+            </article>
+            <div class="album-turn" aria-hidden="true" inert hidden>
+              <div class="album-face album-front"></div><div class="album-face album-back"></div>
+            </div>
+          </div>
+          <div class="album-controls" role="group" aria-label="Страницы альбома">
+            <button type="button" data-album-page="0">Карандаш</button>
+            <button type="button" data-album-page="1">Масло</button>
+            <button type="button" data-album-page="2">Цвет</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="paint" id="canvas" aria-labelledby="paint-title">
+      <div class="paint-pin">
+        <div class="paint-surface" aria-hidden="true"></div>
+        <canvas class="paint-canvas" width="1440" height="900" aria-hidden="true"></canvas>
+        <div class="paint-content wrap">
+          <p class="eyebrow ruled">Интерактивный холст</p>
+          <h2 class="display" id="paint-title" data-paint-title>Один мазок <em>меняет всё.</em></h2>
+          <p class="paint-instruction">Прокрутите страницу или проведите по холсту, чтобы проявить картину.</p>
+          <button type="button" class="button button-canvas" id="paint-reveal"><span>Проявить картину</span></button>
+        </div>
+        <span class="paint-cursor" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="lesson wrap" id="lesson" aria-labelledby="lesson-title">
+      <figure class="lesson-media" data-reveal>
+        <img src="assets/studio.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Художник наносит краску широкой кистью в мастерской">
+      </figure>
+      <div class="lesson-copy">
+        <p class="eyebrow ruled">Бесплатный пробный урок</p>
+        <h2 class="display" id="lesson-title" data-paint-title>До встречи <em>у холста.</em></h2>
+        <p>Возьмите карандаш, бумагу и чашку. За десять минут вы сделаете набросок с натуры и увидите, как простая линия передаёт объём.</p>
+        <button type="button" class="button button-primary" data-lesson><span>Начать урок</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner wrap">
+      <a class="wordmark" href="#top" aria-label="Между мазками. В начало страницы"><img src="assets/mark.svg?v=2" width="41" height="41" alt=""><span>между <em>мазками</em></span></a>
+      <p>Онлайн-школа рисования</p>
+      <a class="ink-link" href="#top">К началу страницы</a>
+    </div>
+  </footer>
+
+  <dialog class="art-dialog" id="art-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" type="submit" aria-label="Закрыть"></button></form>
+      <p class="eyebrow ruled" id="dialog-label"></p>
+      <h2 class="display" id="dialog-title"></h2>
+      <div id="dialog-body"></div>
+      <div class="dialog-actions" id="dialog-actions"></div>
+    </div>
+  </dialog>
+</body>
+</html>

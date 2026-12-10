@@ -1,0 +1,33 @@
+.story-flow main { overflow: clip; }
+.story-flow .story-scene { position: relative; z-index: var(--scene-order); }
+.story-flow .story-scene + .story-scene { margin-top: calc(-100svh - var(--repaint-travel)); }
+.story-flow .story-scene { min-height: calc(var(--frame-height, 100svh) + var(--chapter-rest) + var(--chapter-entry) + var(--chapter-exit)); pointer-events: none; }
+.story-flow .story-frame { position: sticky; top: 0; min-height: 100svh; display: grid; align-items: stretch; background: var(--paper-surface); isolation: isolate; pointer-events: auto; }
+.story-flow .story-frame.awaiting-paint { pointer-events: none; }
+.story-flow .story-frame.before-paint { opacity: 0; }
+.story-flow .story-frame.is-repainting { mask-image: var(--chapter-mask); mask-mode: alpha; }
+.story-mask-library { position: absolute; width: 0; height: 0; pointer-events: none; }
+
+.story-flow .hero::after, .story-flow .paint::before, .story-flow .paint::after, .story-flow .footer::before { content: none; }
+.story-flow .hero-inner { min-height: 100svh; padding-block: clamp(86px, 13svh, 145px) 112px; }
+.story-flow .hero-foot { bottom: 34px; }
+.story-flow .hero-credit { transform: none; }
+.story-flow .about { min-height: 100svh; padding-block: clamp(35px, 8svh, 90px); }
+.story-flow .about::before { inset: -10% -14% -2% -25%; }
+.story-flow .courses.has-album, .story-flow .paint.is-live { height: 100svh; }
+.story-flow .has-album .album-pin, .story-flow .paint .paint-pin { position: relative; }
+.story-flow .paint .paint-pin { height: 100%; }
+.story-flow .lesson { min-height: 100svh; padding-block: clamp(36px, 8svh, 105px); }
+.story-flow .lesson-media { max-height: 79svh; }
+.story-flow .footer { background: var(--paper-surface); color: var(--ink); }
+.story-flow .footer-inner { min-height: 110px; padding-block: 22px 30px; }
+.story-flow .footer p { color: var(--muted); }
+.story-flow .footer .wordmark em { color: var(--red); }
+
+@media (max-width: 650px) {
+  .story-flow .hero-inner { padding-block: 92px 100px; }
+  .story-flow .hero-foot { bottom: 25px; }
+  .story-flow .about, .story-flow .lesson { align-content: center; }
+  .story-flow .about-gesture { bottom: 11%; }
+  .story-flow .lesson-media { max-height: 39svh; }
+}
