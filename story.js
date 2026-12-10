@@ -3,15 +3,11 @@ const story = (() => {
   const root = document.documentElement;
   const namespace = 'http://www.w3.org/2000/svg';
   const cap = (value) => Math.min(1, Math.max(0, value));
+  const ramp = (value, start, end) => {
+    const time = cap((value - start) / (end - start));
+    return time * time * (3 - 2 * time);
+  };
   const scenes = new Map();
-  const bands = [
-    { y: .18, time: 0, span: .61, direction: 1 },
-    { y: .43, time: .13, span: .63, direction: -1 },
-    { y: .65, time: .24, span: .6, direction: 1 },
-    { y: .86, time: .34, span: .59, direction: -1 },
-    { y: -.012, time: .35, span: .56, direction: -1 },
-    { y: 1.052, time: .48, span: .5, direction: 1 },
-  ];
   let travel = 0;
   let pending = 0;
 
@@ -27,48 +23,30 @@ const story = (() => {
       id, x: 0, y: 0, width: 1, height: 1,
       maskUnits: 'objectBoundingBox', maskContentUnits: 'objectBoundingBox', 'mask-type': 'alpha',
     });
-    const wash = svgNode('rect', { width: 1, height: 1, fill: '#fff', opacity: 0 });
-    mask.append(wash);
-
-    // Broad strokes and separately staggered bristles leave soft, broken pigment at the advancing edge.
-    const streaks = bands.map(({ y, direction }, band) => {
-      const group = svgNode('g', { fill: 'none', stroke: '#fff', 'stroke-linecap': 'round', 'stroke-dasharray': '1 1' });
-      const sweep = (index % 2 ? direction : -direction);
-      const x = (position) => (sweep === 1 ? position : 1 - position) * 1000;
-      const arch = band % 2 ? -.075 : .092;
-      const trace = (offset, start, end, width, opacity) => {
-        const height = y + offset;
-        return svgNode('path', {
-          d: `M${x(start)} ${(height - arch * .38) * 1000} C${x(.21)} ${(height + arch) * 1000}, ${x(.67)} ${(height - arch * .69) * 1000}, ${x(end)} ${(height + arch * .32) * 1000}`,
-          pathLength: 1, 'stroke-width': width * 1000, 'stroke-opacity': opacity,
-        });
-      };
-      group.append(trace(0, -.15, 1.28, .29, .22), trace(.018, -.2, 1.18, .22, .35), trace(-.013, -.16, 1.15, .16, .91));
-      for (let fiber = 0; fiber < 19; fiber++) {
-        const variation = (Math.sin((fiber + 7) * (band + 11) * 3.81) + 1) / 2;
-        const offset = (fiber / 18 - .5) * .32;
-        group.append(trace(offset, -.25 + variation * .21, 1.1 + (1 - variation) * .16, .002 + variation * .006, .14 + variation * .62));
-      }
-      group.style.strokeDashoffset = '1';
-      return group;
-    });
-    const texture = svgNode('g', { filter: 'url(#brush-fibers)' });
     const scale = svgNode('g', { transform: 'scale(.001)' });
-    texture.append(...streaks);
-    scale.append(texture);
+    const front = svgNode('g', { fill: '#fff' });
+    const contour = svgNode('path', {
+      d: 'M-285 -170H127 C144 -33 75 54 88 164 C110 273 15 291 44 408 C70 493 -56 539 -43 656 C-26 762 -106 883 -109 1020 C-111 1090 -138 1153 -137 1170 H-285Z',
+      filter: 'url(#repaint-feather)',
+    });
+    if (index % 2 === 0) contour.setAttribute('transform', 'translate(0 1000) scale(1 -1)');
+
+    // Keep the covered canvas opaque. Only the narrow leading edge needs a filter.
+    front.append(svgNode('rect', { x: -1740, y: -170, width: 1580, height: 1340 }), contour);
+    scale.append(front);
     mask.append(scale);
     library.append(mask);
-    return { id, wash, streaks };
+    return { id, front };
   }
 
   const library = svgNode('svg', { class: 'story-mask-library', 'aria-hidden': 'true', focusable: 'false' });
-  const fibers = svgNode('filter', { id: 'brush-fibers', x: '-15%', y: '-15%', width: '130%', height: '130%', 'color-interpolation-filters': 'sRGB' });
-  fibers.append(
-    svgNode('feTurbulence', { type: 'fractalNoise', baseFrequency: '.023 .083', numOctaves: 3, seed: 11, result: 'grain' }),
-    svgNode('feDisplacementMap', { in: 'SourceGraphic', in2: 'grain', scale: 70, xChannelSelector: 'R', yChannelSelector: 'G' }),
-    svgNode('feGaussianBlur', { stdDeviation: '1.8' }),
+  const feather = svgNode('filter', { id: 'repaint-feather', filterUnits: 'userSpaceOnUse', x: -350, y: -225, width: 555, height: 1450, 'color-interpolation-filters': 'sRGB' });
+  feather.append(
+    svgNode('feTurbulence', { type: 'fractalNoise', baseFrequency: '.012 .032', numOctaves: 2, seed: 11, result: 'grain' }),
+    svgNode('feDisplacementMap', { in: 'SourceGraphic', in2: 'grain', scale: 43, xChannelSelector: 'R', yChannelSelector: 'G' }),
+    svgNode('feGaussianBlur', { stdDeviation: '15 5' }),
   );
-  library.append(fibers);
+  library.append(feather);
   document.body.append(library);
   const chapters = [...document.querySelectorAll('main > section')];
   chapters.forEach((section, index) => {
@@ -82,7 +60,7 @@ const story = (() => {
     section.before(wrapper);
     wrapper.append(frame);
     frame.append(section);
-    scenes.set(section, { wrapper, frame, mask, index, previous: -1 });
+    scenes.set(section, { wrapper, frame, mask, index, progress: null, painted: -1, copyOpacity: null });
   });
 
   function coordinates(section) {
@@ -98,26 +76,38 @@ const story = (() => {
   function draw() {
     pending = 0;
     if (reduced.matches) return;
-    for (const scene of scenes.values()) {
-      if (!scene.mask) continue;
-      const progress = cap(-scene.wrapper.getBoundingClientRect().top / travel);
-      if (progress === scene.previous) continue;
-      scene.previous = progress;
+    const panels = [...scenes.values()];
+    let moving = false;
+
+    for (const scene of panels) {
+      const target = scene.mask ? cap(-scene.wrapper.getBoundingClientRect().top / travel) : 1;
+      const difference = target - (scene.progress ?? target);
+      scene.progress = target === 0 || target === 1 || Math.abs(difference) < .003 ? target : scene.progress + difference * .35;
+      moving ||= scene.progress !== target;
+    }
+
+    for (const [index, scene] of panels.entries()) {
+      const progress = scene.progress;
+      const next = panels[index + 1]?.progress ?? 0;
+      const alpha = ramp(progress, .77, 1) * (1 - ramp(next, .015, .27));
+      const opacity = alpha.toFixed(3);
+      if (opacity !== scene.copyOpacity) {
+        scene.copyOpacity = opacity;
+        scene.frame.style.setProperty('--scene-copy', opacity);
+        scene.frame.classList.toggle('is-copy-hidden', opacity === '0.000');
+      }
+      if (!scene.mask || progress === scene.painted) continue;
+      scene.painted = progress;
       scene.frame.classList.toggle('before-paint', progress === 0);
       scene.frame.classList.toggle('is-repainting', progress > 0 && progress < 1);
-      scene.frame.classList.toggle('awaiting-paint', progress < .63);
-      if (progress >= .63 && !scene.lettered) {
+      scene.frame.classList.toggle('awaiting-paint', progress < .79);
+      if (progress >= .79 && !scene.lettered) {
         scene.lettered = true;
         scene.frame.dispatchEvent(new Event('story:painted', { bubbles: true }));
       }
-      if (!progress || progress === 1) continue;
-      scene.mask.wash.setAttribute('opacity', cap((progress - .79) / .205) ** 1.7);
-      scene.mask.streaks.forEach((group, index) => {
-        const { time, span } = bands[index];
-        const phase = cap((progress - time) / span);
-        group.style.strokeDashoffset = 1 - phase * (2 - phase);
-      });
+      if (progress > 0 && progress < 1) scene.mask.front.setAttribute('transform', `translate(${Math.round(-214 + ramp(progress, 0, 1) * 1444)} 0)`);
     }
+    if (moving) requestDraw();
   }
 
   function requestDraw() {
@@ -133,7 +123,8 @@ const story = (() => {
       scene.wrapper.style.setProperty('--chapter-rest', `${Math.round(innerHeight * rest)}px`);
       scene.wrapper.style.setProperty('--chapter-entry', scene.index ? `${travel}px` : '0px');
       scene.wrapper.style.setProperty('--chapter-exit', scene.index < chapters.length - 1 ? `${travel}px` : '0px');
-      scene.previous = -1;
+      scene.progress = null;
+      scene.painted = -1;
       if (reduced.matches || !scene.index) scene.frame.classList.remove('before-paint', 'awaiting-paint', 'is-repainting');
       if (reduced.matches && scene.index) scene.frame.dispatchEvent(new Event('story:painted', { bubbles: true }));
     }

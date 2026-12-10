@@ -8,6 +8,13 @@
 .story-flow .story-frame.is-repainting { mask-image: var(--chapter-mask); mask-mode: alpha; }
 .story-mask-library { position: absolute; width: 0; height: 0; pointer-events: none; }
 
+.story-flow .story-frame :is(.hero-inner, .about-title, .about-copy, .album-header, .album-controls, .album-details > *, .paint-content, .lesson-copy) {
+  opacity: var(--scene-copy, 1);
+}
+.story-flow .story-frame.is-copy-hidden :is(.hero-inner, .about-title, .about-copy, .album-header, .album-controls, .album-details > *, .paint-content, .lesson-copy) {
+  visibility: hidden;
+}
+
 .story-flow .hero::after, .story-flow .paint::before, .story-flow .paint::after, .story-flow .footer::before { content: none; }
 .story-flow .hero-inner { min-height: 100svh; padding-block: clamp(86px, 13svh, 145px) 112px; }
 .story-flow .hero-foot { bottom: 34px; }
